@@ -4,24 +4,22 @@ document.addEventListener("DOMContentLoaded", () => {
      STICKY HEADER
   ========================= */
 
-  const stickyHeader = document.getElementById("stickyHeader");
-  const firstFold = document.querySelector(".product-wrapper");
+  const header = document.getElementById("mainHeader");
+const productSection = document.querySelector(".product-detail-section");
 
-  if (stickyHeader && firstFold) {
-    window.addEventListener("scroll", () => {
+window.addEventListener("scroll", () => {
 
-      const foldBottom = firstFold.getBoundingClientRect().bottom;
+  if (!productSection) return;
 
-      if (foldBottom <= 0) {
-        stickyHeader.classList.add("show");
-      } else {
-        stickyHeader.classList.remove("show");
-      }
+  const sectionBottom = productSection.getBoundingClientRect().bottom;
 
-    });
+  if (sectionBottom <= 0) {
+    header.classList.add("sticky");
+  } else {
+    header.classList.remove("sticky");
   }
 
-
+});
   /* =========================
      IMAGE CAROUSEL
   ========================= */
